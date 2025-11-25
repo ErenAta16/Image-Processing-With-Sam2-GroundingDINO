@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grounding DINO + SAM 2 - Nesne Tespiti ve Segmentasyon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Grounding DINO + SAM 2</h1>
+            <p class="subtitle">Metin komutlarıyla nesne tespiti ve piksel-perfekt segmentasyon</p>
+        </header>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <div class="upload-placeholder">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Görüntüyü sürükle-bırak veya tıkla</p>
+                        <small>JPG, PNG, WEBP desteklenir</small>
+                    </div>
+                    <img id="previewImage" class="preview-image" style="display: none;">
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="form-group">
+                    <label for="promptInput">Metin Prompt</label>
+                    <input 
+                        type="text" 
+                        id="promptInput" 
+                        placeholder='Örn: "cat . dog . person ."'
+                        value="bottle ."
+                    >
+                    <small>Nesneleri nokta (.) ile ayırın</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="boxThreshold">Kutu Eşiği</label>
+                        <input 
+                            type="range" 
+                            id="boxThreshold" 
+                            min="0.1" 
+                            max="0.9" 
+                            step="0.05" 
+                            value="0.35"
+                        >
+                        <span class="value-display" id="boxThresholdValue">0.35</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="textThreshold">Metin Eşiği</label>
+                        <input 
+                            type="range" 
+                            id="textThreshold" 
+                            min="0.1" 
+                            max="0.9" 
+                            step="0.05" 
+                            value="0.25"
+                        >
+                        <span class="value-display" id="textThresholdValue">0.25</span>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="multimaskCheck">
+                        Çoklu Maske Çıktısı
+                    </label>
+                </div>
+
+                <button id="processButton" class="process-button" disabled>
+                    <span class="button-text">İşle</span>
+                    <span class="button-loader" style="display: none;">⏳ İşleniyor...</span>
+                </button>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Sonuçlar</h2>
+                    <div class="detection-count" id="detectionCount"></div>
+                </div>
+
+                <div class="results-tabs">
+                    <button class="tab-button active" data-tab="boxes">Kutular</button>
+                    <button class="tab-button" data-tab="masks">Maskeler</button>
+                    <button class="tab-button" data-tab="original">Orijinal</button>
+                </div>
+
+                <div class="results-content">
+                    <div class="tab-content active" id="boxesTab">
+                        <img id="boxesImage" class="result-image" alt="Bounding boxes">
+                    </div>
+                    <div class="tab-content" id="masksTab">
+                        <img id="masksImage" class="result-image" alt="Masks">
+                    </div>
+                    <div class="tab-content" id="originalTab">
+                        <img id="originalImage" class="result-image" alt="Original">
+                    </div>
+                </div>
+
+                <div class="results-details" id="resultsDetails"></div>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
